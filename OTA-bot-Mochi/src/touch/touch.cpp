@@ -13,7 +13,9 @@
 
 static SwipeTracker s_swipe;
 static uint8_t s_address = 0;
+#if MOCHI_TOUCH_GT911
 static bool s_gt911 = false;
+#endif
 static uint32_t s_lastPoll = 0;
 static bool s_pressed = false;
 static bool s_flipped = false;
