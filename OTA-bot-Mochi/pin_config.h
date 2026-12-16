@@ -17,4 +17,13 @@
 #ifndef MOCHI_BOARD_LCD_169
 #define MOCHI_BOARD_LCD_169 0
 #endif
+#ifndef MOCHI_DISPLAY_ST7701
+#define MOCHI_DISPLAY_ST7701 0
+#endif
+#ifndef MOCHI_POWER_NONE
+#define MOCHI_POWER_NONE 0
+#endif
+#ifndef MOCHI_TOUCH_GT911
+#define MOCHI_TOUCH_GT911 0
+#endif
 #include "src/boards/validate.h"

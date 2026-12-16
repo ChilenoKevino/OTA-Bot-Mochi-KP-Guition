@@ -72,6 +72,25 @@ bool ios_mode_boot = false;
 Arduino_DataBus *bus = new Arduino_ESP32SPI(LCD_DC, LCD_CS, LCD_SCK, LCD_MOSI);
 Arduino_GFX *display = new Arduino_ST7789(bus, LCD_RST, 0, true,
 	LCD_WIDTH, LCD_HEIGHT, MOCHI_PANEL_OFFSET_X, MOCHI_PANEL_OFFSET_Y, 0, 0);
+#elif MOCHI_DISPLAY_ST7701
+// ST7701S on the Guition 4848S040: initialised over a software SPI that shares
+// its lines with the microSD slot, then driven over the RGB parallel bus. The
+// panel reset is an RC network, so LCD_RST is -1. Construction mirrors the
+// GFX library's own ESP32-4848S040 device definition.
+Arduino_DataBus *bus = new Arduino_SWSPI(
+	GFX_NOT_DEFINED, LCD_CS, LCD_SCK, LCD_MOSI, GFX_NOT_DEFINED);
+Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
+	LCD_DE, LCD_VSYNC, LCD_HSYNC, LCD_PCLK,
+	LCD_R0, LCD_R1, LCD_R2, LCD_R3, LCD_R4,
+	LCD_G0, LCD_G1, LCD_G2, LCD_G3, LCD_G4, LCD_G5,
+	LCD_B0, LCD_B1, LCD_B2, LCD_B3, LCD_B4,
+	LCD_HSYNC_POLARITY, LCD_HSYNC_FRONT_PORCH, LCD_HSYNC_PULSE_WIDTH, LCD_HSYNC_BACK_PORCH,
+	LCD_VSYNC_POLARITY, LCD_VSYNC_FRONT_PORCH, LCD_VSYNC_PULSE_WIDTH, LCD_VSYNC_BACK_PORCH,
+	LCD_PCLK_ACTIVE_NEG, LCD_RGB_SPEED, false,
+	0, 0, 0);
+Arduino_RGB_Display *display = new Arduino_RGB_Display(
+	LCD_WIDTH, LCD_HEIGHT, rgbpanel, 0, true,
+	bus, LCD_RST, st7701_type9_init_operations, sizeof(st7701_type9_init_operations));
 #else
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
 	LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);

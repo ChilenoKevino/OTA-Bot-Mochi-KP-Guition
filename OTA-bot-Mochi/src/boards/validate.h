@@ -1,6 +1,6 @@
 /** @file validate.h @brief Reject unsupported profile combinations before hardware initialization. */
 #pragma once
-#if (MOCHI_DISPLAY_ST7789 + MOCHI_DISPLAY_CO5300) != 1
+#if (MOCHI_DISPLAY_ST7789 + MOCHI_DISPLAY_CO5300 + MOCHI_DISPLAY_ST7701) != 1
 #error "Select exactly one supported display driver"
 #endif
 #if TP_SDA != IIC_SDA || TP_SCL != IIC_SCL || QMI_SDA != IIC_SDA || QMI_SCL != IIC_SCL || RTC_SDA != IIC_SDA || RTC_SCL != IIC_SCL
@@ -18,11 +18,8 @@
 #if MOCHI_IMU_CALIBRATION_ID < 0 || MOCHI_IMU_CALIBRATION_ID > 254 || (MOCHI_IMU_CALIBRATION_ID & 1)
 #error "Calibration identity must be a unique even byte"
 #endif
-#if !MOCHI_HAS_AXP2101 && !MOCHI_POWER_LATCH
-#error "Select an implemented power-button backend"
-#endif
-#if MOCHI_HAS_AXP2101 && MOCHI_POWER_LATCH
-#error "Select only one power-button backend"
+#if (MOCHI_HAS_AXP2101 + MOCHI_POWER_LATCH + MOCHI_POWER_NONE) != 1
+#error "Select exactly one implemented power-button backend"
 #endif
 
 #if MOCHI_BATTERY_EMPTY_PERCENT < 0 || MOCHI_BATTERY_FULL_PERCENT > 100 || MOCHI_BATTERY_EMPTY_PERCENT >= MOCHI_BATTERY_FULL_PERCENT
