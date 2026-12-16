@@ -308,12 +308,13 @@ enum Expression : uint8_t {
 	DRAGON_EGG = 250,	/**< Curious eyes watch a speckled egg wobble and crack. */
 	VAMPIRE = 251,	/**< Red-tinted narrowed eyes, high collar and a circling bat. */
 	PUMPKIN = 252,	/**< Candle-lit eyes inside a ribbed pumpkin outline. */
-	ASTRONAUT = 253	/**< Floating eyes inside a helmet ring among drifting stars. */
+	ASTRONAUT = 253,	/**< Floating eyes inside a helmet ring among drifting stars. */
+	KP_RACER = 254	/**< Kevin's helmeted 86 racer with five driving tempers. */
 };
 
 /** @brief Number of defined expressions, bounding menus, parsers, and lookups. */
-constexpr uint8_t EXPRESSION_COUNT = uint8_t(ASTRONAUT) + 1;
-static_assert(EXPRESSION_COUNT == 254,
+constexpr uint8_t EXPRESSION_COUNT = uint8_t(KP_RACER) + 1;
+static_assert(EXPRESSION_COUNT == 255,
 	"Expression enum, names, i18n labels and documentation must be extended together");
 
 /**
@@ -361,7 +362,7 @@ inline const char *eyes_expression_name(Expression expr) {
 		"birthday", "fireworks", "maracas", "wifi_search", "download", "pairing", "cursor",
 		"error_sign", "sync_spin", "charging", "typing", "soccer", "basketball", "bowling",
 		"dice_roll", "fishing", "yoyo", "juggling", "tennis", "ufo", "rocket", "planet_ring",
-		"black_hole", "crystal_ball", "wizard", "dragon_egg", "vampire", "pumpkin", "astronaut"
+		"black_hole", "crystal_ball", "wizard", "dragon_egg", "vampire", "pumpkin", "astronaut", "kp_racer"
 	};
 	static_assert(sizeof(names) / sizeof(names[0]) == EXPRESSION_COUNT,
 		"eyes_expression_name() entries must match Expression values one for one");

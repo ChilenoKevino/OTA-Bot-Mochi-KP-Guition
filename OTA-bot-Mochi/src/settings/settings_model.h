@@ -9,6 +9,7 @@
 #include "../eyes/eyes_types.h"
 #include "../eyes/face_flow.h"
 #include "../ui/font_choice.h"
+#include "../../pin_config.h"
 constexpr uint8_t SETTINGS_V4_BYTES = 12;	/**< Stored size of the retired version-four profile. */
 constexpr uint8_t SETTINGS_LEGACY_BYTES = 13; /**< Stored size of version-five through version-eight profiles. */
 constexpr uint8_t SETTINGS_V9_BYTES = 16;	/**< Stored size of the retired version-nine profile. */
@@ -25,7 +26,11 @@ struct CompanionSettings {
 	uint8_t color = 0;
 	uint8_t ui_color = 0;	/**< Interface accent: 0 follows the eye color, 1-6 pick a preset. */
 	bool lean_swap = false;	/**< Drive lean uses the screen's other axis (stored in bit 7 of v15 byte 24). */
+#ifdef MOCHI_DEFAULT_MOOD
+	uint8_t mood = MOCHI_DEFAULT_MOOD;	/**< Board-chosen first mood (Guition: KP Racer). */
+#else
 	uint8_t mood = 0;
+#endif
 	uint8_t brightness = 30;
 	uint8_t night_brightness = 5;
 	bool night = false;

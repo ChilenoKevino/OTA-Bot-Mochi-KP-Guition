@@ -43,6 +43,15 @@ bool settings_init() {
 	if (faces_length && faces_length <= sizeof(faces) && storage.getBytes("faces", faces, faces_length) == faces_length) {
 		face_filter().decode(faces, faces_length);
 	}
+#ifdef MOCHI_FACE_LOCK
+	if (!faces_length) {
+		// Fresh install on a locked board: enable only the board's own face.
+		// A stored record (the owner's library choices) always wins over this.
+		for (uint8_t id = 0; id < EXPRESSION_COUNT; ++id) {
+			if (id != MOCHI_FACE_LOCK) { face_filter().set(Expression(id), false); }
+		}
+	}
+#endif
 	saved_faces = face_filter();
 	favorites = FaceFavorites{};
 	uint8_t stars[FaceFavorites::RECORD_BYTES] = {};

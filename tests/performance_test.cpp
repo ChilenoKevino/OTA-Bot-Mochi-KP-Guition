@@ -357,7 +357,7 @@ static void appended_cycles() {
 	assert(RUBBER_BAND == 166 && BALLOON_EYES == 171);
 	assert(WIPERS == 172 && CHECK_ENGINE == 180);
 	assert(YANDERE == 181 && STEAM_BLUSH == 185);
-	assert(SNOWFALL == 186 && ASTRONAUT == 253 && EXPRESSION_COUNT == 254);
+	assert(SNOWFALL == 186 && ASTRONAUT == 253 && KP_RACER == 254 && EXPRESSION_COUNT == 255);
 	for (const auto &panel : panels) {
 		Arduino_GFX gfx(panel[0], panel[1]);
 		eyes_init(&gfx);

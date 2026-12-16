@@ -60,11 +60,23 @@ void buzzer_end() {
 	digitalWrite(BUZZER, LOW);
 	ready = false;
 }
-#elif MOCHI_HAS_ES8311
+#elif MOCHI_HAS_ES8311 || MOCHI_HAS_I2S_AMP
+#if MOCHI_HAS_ES8311
 #include "es8311_output.h"
-bool buzzer_begin() { return es8311_begin(); }
-bool buzzer_write(uint16_t hz, uint8_t percent) { return es8311_write(hz, percent); }
-void buzzer_end() { es8311_end(); }
+#define PCM_BEGIN es8311_begin
+#define PCM_WRITE es8311_write
+#define PCM_END es8311_end
+#define PCM_HEALTHY es8311_healthy
+#else
+#include "i2s_amp_output.h"
+#define PCM_BEGIN i2s_amp_begin
+#define PCM_WRITE i2s_amp_write
+#define PCM_END i2s_amp_end
+#define PCM_HEALTHY i2s_amp_healthy
+#endif
+bool buzzer_begin() { return PCM_BEGIN(); }
+bool buzzer_write(uint16_t hz, uint8_t percent) { return PCM_WRITE(hz, percent); }
+void buzzer_end() { PCM_END(); }
 #else
 bool buzzer_begin() { return false; }
 bool buzzer_write(uint16_t, uint8_t) { return false; }
@@ -72,8 +84,8 @@ void buzzer_end() {}
 #endif
 
 bool buzzer_healthy() {
-#if MOCHI_HAS_ES8311
-	return es8311_healthy();
+#if MOCHI_HAS_ES8311 || MOCHI_HAS_I2S_AMP
+	return PCM_HEALTHY();
 #else
 	return true;
 #endif

@@ -83,10 +83,10 @@ static const Text expressions[EXPRESSION_COUNT] = {
 	Text::ExprBasketball, Text::ExprBowling, Text::ExprDiceRoll, Text::ExprFishing, Text::ExprYoyo,
 	Text::ExprJuggling, Text::ExprTennis, Text::ExprUfo, Text::ExprRocket, Text::ExprPlanetRing,
 	Text::ExprBlackHole, Text::ExprCrystalBall, Text::ExprWizard, Text::ExprDragonEgg,
-	Text::ExprVampire, Text::ExprPumpkin, Text::ExprAstronaut
+	Text::ExprVampire, Text::ExprPumpkin, Text::ExprAstronaut, Text::ExprKpRacer
 };
 
-static_assert(uint16_t(Text::ExprNeutral) + EXPRESSION_COUNT - 1 == uint16_t(Text::ExprAstronaut),
+static_assert(uint16_t(Text::ExprNeutral) + EXPRESSION_COUNT - 1 == uint16_t(Text::ExprKpRacer),
 	"Expression labels must stay contiguous to match Expression values");
 static_assert(uint16_t(Text::Count) < 65535, "Text keys must stay below the reserved invalid key");
 

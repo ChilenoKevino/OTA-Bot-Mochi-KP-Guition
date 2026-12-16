@@ -253,6 +253,7 @@
 #include "faces/vampire.h"
 #include "faces/pumpkin.h"
 #include "faces/astronaut.h"
+#include "faces/kp_racer.h"
 
 /** @brief Complete ID-ordered catalog; names remain checked against the public table. */
 constexpr FacePresetEntry FACE_PRESETS[EXPRESSION_COUNT] = {
@@ -510,6 +511,7 @@ constexpr FacePresetEntry FACE_PRESETS[EXPRESSION_COUNT] = {
 	{VAMPIRE, face_defs::vampire_face::preset},
 	{PUMPKIN, face_defs::pumpkin_face::preset},
 	{ASTRONAUT, face_defs::astronaut_face::preset},
+	{KP_RACER, face_defs::kp_racer_face::preset},
 };
 static_assert(face_entries_valid(FACE_PRESETS), "Every expression requires one valid ID-ordered face");
 

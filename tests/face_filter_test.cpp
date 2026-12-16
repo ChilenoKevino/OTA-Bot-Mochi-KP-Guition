@@ -66,16 +66,16 @@ static void formats() {
 }
 /** @brief Reserved high bits are rejected before either hexadecimal or NVS state is assigned. */
 static void reserved_bits() {
-	static_assert(EXPRESSION_COUNT == 254 && FaceFilter::BYTES == 32 && FaceFilter::RECORD_BYTES == 35,
-		"The final six faces own only the low six bits of the final mask byte");
+	static_assert(EXPRESSION_COUNT == 255 && FaceFilter::BYTES == 32 && FaceFilter::RECORD_BYTES == 35,
+		"The final seven faces own only the low seven bits of the final mask byte");
 	FaceFilter f, decoded;
 	char hex[FaceFilter::BYTES * 2 + 1]; f.hex(hex);
-	assert(hex[FaceFilter::BYTES * 2 - 2] == '3' && hex[FaceFilter::BYTES * 2 - 1] == 'f');
-	hex[FaceFilter::BYTES * 2 - 2] = '7';
+	assert(hex[FaceFilter::BYTES * 2 - 2] == '7' && hex[FaceFilter::BYTES * 2 - 1] == 'f');
+	hex[FaceFilter::BYTES * 2 - 2] = 'f';
 	assert(!decoded.parse_hex(hex) && decoded == f);
 	uint8_t record[FaceFilter::RECORD_BYTES]; f.encode(record);
-	record[FaceFilter::RECORD_BYTES - 2] |= 64;
-	record[FaceFilter::RECORD_BYTES - 1] ^= 64;
+	record[FaceFilter::RECORD_BYTES - 2] |= 128;
+	record[FaceFilter::RECORD_BYTES - 1] ^= 128;
 	assert(!decoded.decode(record, sizeof(record)) && decoded == f);
 }
 /** @brief A 145-face record keeps exclusions and enables Angel and all subsequently appended IDs. */

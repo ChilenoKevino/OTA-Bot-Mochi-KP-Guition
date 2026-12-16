@@ -58,8 +58,8 @@ void grid_close() {
 
 /** @brief Draw the selection/library header and the optional Wi-Fi action. */
 void grid_header(Arduino_GFX *gfx) {
-	uint8_t first = grid_count() ? uint8_t(grid_first_row * GRID_COLS + 1) : 0;
-	uint8_t last = uint8_t(first + GRID_ROWS * GRID_COLS - 1);
+	uint16_t first = grid_count() ? uint16_t(grid_first_row) * GRID_COLS + 1 : 0;
+	uint16_t last = uint16_t(first + GRID_ROWS * GRID_COLS - 1);
 	if (last > grid_count()) { last = grid_count(); }
 	ui_box(gfx, ui_s(2), ui_s(52), ui_s(236), ui_s(36), UI_CARD, true);
 	if (filter_open) {

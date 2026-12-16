@@ -10,13 +10,22 @@
 #include "../settings/settings.h"
 #include "../../pin_config.h"
 #include <Arduino.h>
+#if MOCHI_HAS_ES8311 || MOCHI_HAS_I2S_AMP
+#define MOCHI_HAS_PCM_AUDIO 1
+#else
+#define MOCHI_HAS_PCM_AUDIO 0
+#endif
 #if MOCHI_HAS_ES8311
 #include "es8311_output.h"
+#elif MOCHI_HAS_I2S_AMP
+#include "i2s_amp_output.h"
+#define es8311_play i2s_amp_play
+#define es8311_playing i2s_amp_playing
 #endif
 
 namespace {
 using Note = SoundNote;
-#if MOCHI_HAS_ES8311
+#if MOCHI_HAS_PCM_AUDIO
 bool playback_started = false, playback_sd = false;
 #endif
 struct Sequence { const Note *notes; uint8_t count; };
@@ -90,7 +99,7 @@ void stop() { queued = active = SoundCue::Count; buzzer_end(); attached = false;
 /** @brief Submit a complete AMOLED cue, or service the LCD's current PWM note. @param now Time. */
 void play(uint32_t now) {
 	Sequence s = sequence(active);
-#if MOCHI_HAS_ES8311
+#if MOCHI_HAS_PCM_AUDIO
 	(void)now;
 	if (!playback_started) {
 		if (!attached) { attached = buzzer_begin(); }
@@ -171,7 +180,7 @@ void sound_poll(uint32_t now, const UiPageEvents &events, bool eyesVisible, bool
 	last_done = done; last_rest = resting;
 	const auto &p = settings_get();
 	if (!p.sound || (settings_night() && p.sound_night_mute)) { stop(); failed = false; ambient_since = now; return; }
-#if MOCHI_HAS_ES8311
+#if MOCHI_HAS_PCM_AUDIO
 	if (playback_sd && !p.sound_sd) {
 		playback_sd = false;
 		active = SoundCue::Count; if (attached) { buzzer_write(0, 0); }
@@ -197,7 +206,7 @@ void sound_poll(uint32_t now, const UiPageEvents &events, bool eyesVisible, bool
 			for (uint8_t i = 0; i < 3; ++i) { power_notes[i] = queued_power_notes[i]; }
 			active_power_file = queued_power_file;
 		}
-#if MOCHI_HAS_ES8311
+#if MOCHI_HAS_PCM_AUDIO
 		playback_started = false;
 #endif
 	}
@@ -213,7 +222,7 @@ SoundStatus sound_status() {
 }
 
 const char *sound_status_name() {
-#if MOCHI_HAS_ES8311
+#if MOCHI_HAS_PCM_AUDIO
 	static const char *names[] = {"off", "night-mute", "armed", "i2s-ready", "i2s-error"};
 #else
 	static const char *names[] = {"off", "night-mute", "armed", "pwm-ready", "pwm-error"};

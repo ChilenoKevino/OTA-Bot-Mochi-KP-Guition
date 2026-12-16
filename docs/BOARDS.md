@@ -213,7 +213,13 @@ third touch controller and a third power backend.
   (`TP_RST=-1`). The gesture policies above the controller are unchanged.
 - **Absent hardware.** No IMU, RTC, PMU or audio codec is fitted, so the
   existing absence paths apply: idle eyes without motion reactions, time
-  from Chronos/NTP sync, battery NOT MEASURED, and no sound backend.
+  from Chronos/NTP sync, and battery NOT MEASURED.
+- **Audio (dormant).** The board carries an NS4168 codec-less I2S amplifier
+  (BCLK=GPIO1, LRCLK=GPIO2, DIN=GPIO40, CTRL strapped high) and an
+  unpopulated Speak socket. The profile selects the `i2s_amp` backend so
+  the driver is present, but no speaker is fitted; whether the signals
+  reach the amplifier also depends on the board's R21/R22/R23 jumpers
+  being in the audio position rather than the relay position.
 - **Power.** An IP5306 charger IC and a physical slide switch own power;
   the profile selects the `MOCHI_POWER_NONE` backend, whose entry points
   report unavailable, so there is no software shutdown or sleep.

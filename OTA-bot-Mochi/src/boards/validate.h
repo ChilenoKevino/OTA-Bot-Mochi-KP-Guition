@@ -12,6 +12,12 @@
 #if MOCHI_HAS_ES8311 && BUZZER >= 0
 #error "Select either ES8311 or a PWM buzzer"
 #endif
+#if MOCHI_HAS_I2S_AMP && MOCHI_HAS_ES8311
+#error "Select either ES8311 or a codec-less I2S amplifier"
+#endif
+#if MOCHI_HAS_I2S_AMP && BUZZER >= 0
+#error "Select either an I2S amplifier or a PWM buzzer"
+#endif
 #if LCD_WIDTH <= 0 || LCD_HEIGHT <= 0
 #error "Panel geometry must be positive"
 #endif

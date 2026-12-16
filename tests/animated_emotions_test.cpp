@@ -169,8 +169,30 @@ static void redraw() {
 	assert(test_flash_writes == writes && settings_get().mood == profile.mood);
 }
 
+/** @brief KP Racer renders every temper deterministically and paints its helmet and backdrop. */
+static void kp_racer() {
+	for (const auto &panel : {std::pair<int, int>{240, 280}, {368, 448}}) {
+		Arduino_GFX gfx(panel.first, panel.second);
+		eyes_init(&gfx); eyes_life_reset();
+		eyes_set_expression(KP_RACER);
+		EyeConfig cfg = eyes_config(); auto layout = eye_layout(cfg, EyeState{});
+		auto render = [&](uint32_t time) {
+			gfx.fillScreen(cfg.bgColor);
+			assert(face_preset(KP_RACER)->scene(&gfx, cfg, layout, time, 1));
+			return gfx.pixels;
+		};
+		auto boost = render(1000), idle = render(10000), cool = render(39000);
+		auto determined = render(47000), boost2 = render(53000), panic = render(56000);
+		assert(boost != idle && cool != idle && determined != idle && panic != idle);
+		assert(boost2 != determined && render(10000) == idle);
+		assert(std::count(idle.begin(), idle.end(), eye_rgb(233, 44, 50)) > 0);
+		assert(std::count(idle.begin(), idle.end(), eye_rgb(12, 18, 30)) > 0);
+	}
+}
+
 int main() {
 	assert(settings_init());
 	gestures(); glitch_recovery(); blush(); shared_variety(); exploding_mask(); redraw(); cinematic_face_checks();
+	kp_racer();
 	std::cout << "Emotions, mask explosion, intact recovery, blush and seven-style clean redraw passed\n";
 }

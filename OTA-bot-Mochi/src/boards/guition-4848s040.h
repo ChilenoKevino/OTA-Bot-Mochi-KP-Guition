@@ -11,6 +11,7 @@
 #define MOCHI_TOUCH_GT911 1
 #define MOCHI_HAS_AXP2101 0
 #define MOCHI_HAS_ES8311 0
+#define MOCHI_HAS_I2S_AMP 1
 #define MOCHI_HAS_SD_AUDIO 0
 #define MOCHI_POWER_LATCH 0
 #define MOCHI_POWER_NONE 1
@@ -20,6 +21,8 @@
 #define MOCHI_PANEL_OFFSET_Y 0
 #define MOCHI_OTA_MARKER "MOCHI-OTA-v1:guition-4848s040:16m-v1:END"
 #define MOCHI_OTA_FILENAME "mochi-guition-4848s040-app.bin"
+#define MOCHI_DEFAULT_MOOD 254	/* KP_RACER: a fresh install wakes up as Kevin's character. */
+#define MOCHI_FACE_LOCK 254	/* KP_RACER only in a fresh install's library; the owner can re-enable faces. */
 // ST7701S initialisation bus: a software SPI whose lines are shared with the
 // microSD slot (SCK/MOSI double as TF_CLK/MCU_MOSI). The panel reset is an RC
 // network on the board, not an MCU GPIO.
@@ -84,7 +87,10 @@
 #define USB_DP     -1
 #define UART_TX    43  /**< UART0 TX via CH340C */
 #define UART_RX    44  /**< UART0 RX via CH340C */
-#define BUZZER     -1  /**< No buzzer and no codec: sound backends compile out */
+#define BUZZER     -1  /**< No buzzer: the NS4168 I2S amplifier is the sound backend */
+#define I2S_BCK_IO 1   /**< NS4168 bit clock, via jumper R23 (factory schematic) */
+#define I2S_WS_IO  2   /**< NS4168 LRCLK, via jumper R22 */
+#define I2S_DO_IO  40  /**< NS4168 data in, via jumper R21 */
 #define SYS_EN     -1  /**< No MCU power latch: charger IC and slide switch own power */
 #define SYS_OUT    -1
 #define BAT_ADC    -1  /**< No battery divider: readings settle on NOT MEASURED */

@@ -561,6 +561,7 @@
 	X(ExprVampire, "VAMPIRE", "VAMPIRO") \
 	X(ExprPumpkin, "PUMPKIN", "ZUCCA") \
 	X(ExprAstronaut, "ASTRONAUT", "ASTRONAUTA") \
+	X(ExprKpRacer, "KP RACER", "KP RACER") \
 	X(Calm, "CALM", "CALMO") \
 	X(Dasai, "NORMAL", "NORMALE") \
 	X(Playful, "PLAYFUL", "VIVACE") \
