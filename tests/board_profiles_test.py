@@ -29,6 +29,16 @@ static_assert(MOCHI_HAS_SD_AUDIO <= MOCHI_HAS_ES8311);
             self.compile([f'-DMOCHI_BOARD_PROFILE="src/boards/{profile}.h"'], source)
         self.compile([], '#include "pin_config.h"\nstatic_assert(MOCHI_DISPLAY_CO5300);')
 
+    def test_guition_profile(self):
+        source = '''#include "pin_config.h"
+static_assert(LCD_WIDTH == 480 && LCD_HEIGHT == 480);
+static_assert(MOCHI_IMU_CALIBRATION_ID == 4);
+static_assert(TP_SDA == IIC_SDA && TP_SCL == IIC_SCL);
+static_assert(MOCHI_HAS_SD_AUDIO <= MOCHI_HAS_ES8311);
+static_assert(MOCHI_DISPLAY_ST7701 && MOCHI_TOUCH_GT911 && MOCHI_POWER_NONE);
+'''
+        self.compile(['-DMOCHI_BOARD_PROFILE="src/boards/guition-4848s040.h"'], source)
+
     def test_codec_without_sd(self):
         self.compile(["-DMOCHI_BOARD_AMOLED_18", "-I", str(ROOT / "tests/stubs")],
                      '''#include "pin_config.h"

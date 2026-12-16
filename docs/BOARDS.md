@@ -10,9 +10,15 @@ keeps its existing AMOLED V2 selection. Native runners explicitly select LCD.
 | :--- | :--- | :--- | :--- |
 | [ESP32-S3-Touch-LCD-1.69](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.69) (OLD revision) | default | ST7789 240x280 | SPI, PWM backlight on GPIO15 |
 | [ESP32-S3-Touch-AMOLED-1.8](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8) (V2) | `-DMOCHI_BOARD_AMOLED_18` | CO5300 368x448 AMOLED | QSPI, brightness as a controller command |
+| Guition ESP32-4848S040 (this fork) | `-DMOCHI_BOARD_PROFILE="src/boards/guition-4848s040.h"` | ST7701S 480x480 | RGB, PWM backlight on GPIO38 |
 
 The AMOLED profile targets revision **V2 only**. V1 uses an SH8601 controller and
 different touch wiring; it is not covered.
+
+The Guition profile is a fork addition, not a Waveshare variant: it brings its
+own display driver, touch controller and power backend, described in its own
+section below. It is build-verified only; no physical validation is recorded
+for it yet.
 
 ## What a profile changes
 
@@ -44,6 +50,9 @@ Both profiles are compiled with the commands in
 the `upload.maximum_size=6553600` override. The same two profiles are also
 available as the PlatformIO environments `esp32s3-lcd` and `esp32s3-amoled` in
 `platformio.ini`; see [PlatformIO alternative](TESTING.md#platformio-alternative).
+This fork's CI additionally compiles the Guition profile (PlatformIO
+environment `esp32s3-guition`) and publishes it as a separate artifact; the
+release packaging still covers only the two production profiles above.
 
 See `docs/TESTING.md` for the toolchain setup and `docs/UI.md` for the shared
 layout rules.
@@ -183,6 +192,37 @@ timer rollover. Physical charge transitions, voltage/current limits, the
 reported percentage and battery runtime remain unverified; earlier board
 confirmations do not validate these readers.
 See [Sound](SOUND.md#startup-charging-and-reaction-rules).
+
+## Guition ESP32-4848S040 (fork profile)
+
+The Guition is not a Waveshare variant, so it does not follow the
+existing-drivers path in the next section: it adds a third display driver, a
+third touch controller and a third power backend.
+
+- **Display.** ST7701S 480x480 over an RGB parallel bus
+  (`Arduino_ESP32RGBPanel` + `Arduino_RGB_Display`), initialised through a
+  software SPI that shares its lines with the microSD slot, using the GFX
+  library's `st7701_type9` init sequence. The panel reset is an RC network,
+  so `LCD_RST=-1`. Backlight is PWM on GPIO38. Pin order and porch timings
+  are the GFX library's own ESP32-4848S040 device definition, cross-checked
+  against the factory schematic. The 480x480 canvas is about 460 KB, so the
+  profile requires `PSRAM=opi`.
+- **Touch.** GT911 on the shared bus (SDA=GPIO19, SCL=GPIO45), probed at
+  `0x5D`/`0x14` after the CST/FT addresses, polled; the interrupt line is
+  not read (`TP_INT=-1`) and the reset shares the board RC net
+  (`TP_RST=-1`). The gesture policies above the controller are unchanged.
+- **Absent hardware.** No IMU, RTC, PMU or audio codec is fitted, so the
+  existing absence paths apply: idle eyes without motion reactions, time
+  from Chronos/NTP sync, battery NOT MEASURED, and no sound backend.
+- **Power.** An IP5306 charger IC and a physical slide switch own power;
+  the profile selects the `MOCHI_POWER_NONE` backend, whose entry points
+  report unavailable, so there is no software shutdown or sleep.
+- **USB.** The USB-C port feeds a CH340 UART bridge, not the ESP32-S3
+  native USB, so builds must not enable CDC on boot; Serial stays on UART0
+  and the USB settings console is unavailable on this board.
+
+Physical validation is pending; follow `HARDWARE_VALIDATION.md` before
+calling this board supported.
 
 ## Adding a board with existing drivers
 
