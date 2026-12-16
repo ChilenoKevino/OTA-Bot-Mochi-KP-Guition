@@ -104,7 +104,7 @@ class ReleasePackageTest(unittest.TestCase):
 			end = offset + size
 		self.assertEqual(16 * 1024 * 1024, end)
 		workflow = (ROOT / ".github/workflows/checks.yml").read_text()
-		self.assertEqual(2, workflow.count('--build-property "upload.maximum_size=6553600"'))
+		self.assertEqual(3, workflow.count('--build-property "upload.maximum_size=6553600"'))
 		self.assertIn("board_build.partitions = OTA-bot-Mochi/partitions.csv", (ROOT / "platformio.ini").read_text())
 
 
